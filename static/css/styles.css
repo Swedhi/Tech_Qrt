@@ -1,0 +1,66 @@
+body {
+    background-image: linear-gradient(
+            180deg,
+            rgba(255, 247, 251, 0.62) 0%,
+            rgba(255, 238, 247, 0.65) 100%
+        ),
+        url("/static/images/books-bg.svg");
+    background-repeat: repeat;
+    background-size: 420px 420px;
+    background-attachment: fixed;
+    color: #5f3d56;
+}
+
+.navbar.bg-dark {
+    background-color: #f3a7c6 !important;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.card {
+    border: 1px solid #f7d2e2;
+    border-radius: 14px;
+}
+
+.table thead th {
+    background-color: #ffe3ef;
+    color: #6b3e59;
+}
+
+.btn,
+.btn.btn-primary,
+.btn.btn-success,
+.btn.btn-warning,
+.btn.btn-danger,
+.btn.btn-secondary {
+    background-color: #f7c9dd !important;
+    border-color: #f2b5d1 !important;
+    color: #5f2f47 !important;
+    font-weight: 600;
+}
+
+.btn:hover,
+.btn:focus {
+    background-color: #f3b9d2 !important;
+    border-color: #ea9fc3 !important;
+    color: #4f2238 !important;
+}
+
+.navbar .btn-link.nav-link {
+    border: 0;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    text-decoration: none;
+}
+
+a {
+    color: #ca5d93;
+}
+
+a:hover {
+    color: #b64a81;
+}

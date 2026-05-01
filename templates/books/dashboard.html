@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Your Books</h2>
+    <a href="{% url 'books:book_add' %}" class="btn btn-primary">Add Book</a>
+</div>
+
+{% if page_obj %}
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>ISBN</th>
+                    <th>Published</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in page_obj %}
+                    <tr>
+                        <td>{{ book.title }}</td>
+                        <td>{{ book.author }}</td>
+                        <td>{{ book.isbn|default:"-" }}</td>
+                        <td>{{ book.published_date|default:"-" }}</td>
+                        <td>
+                            <a href="{% url 'books:book_edit' book.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="{% url 'books:book_delete' book.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-secondary">No books yet. Add your first book.</div>
+{% endif %}
+
+{% include "books/pagination.html" with page_obj=page_obj %}
+{% endblock %}
